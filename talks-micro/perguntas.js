@@ -19,9 +19,9 @@ window.PERGUNTAS = {
   },
   q3: {
     n: 3,
-    titulo: 'A aposta',
-    texto: 'Acetilcolina 200 µg na coronária esquerda: <b>dor típica</b>, infradesnivelamento de ST, hipotensão e bradicardia.',
-    pergunta: 'O que a angiografia vai mostrar?',
+    titulo: 'A angiografia',
+    texto: 'Acetilcolina 200 µg na coronária esquerda: <b>dor típica</b>, TVNS, <b>infra de ST difuso com supra em aVR e V1</b>, hipotensão e bradicardia.',
+    pergunta: 'O que provavelmente vamos ver na angiografia?',
     opcoes: ['Sem constrição epicárdica (espasmo microvascular)', 'Espasmo focal, só na descendente anterior', 'Dissecção coronária', 'Espasmo difuso, em vários territórios'],
     certa: 3
   },
