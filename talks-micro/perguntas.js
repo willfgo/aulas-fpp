@@ -4,7 +4,7 @@ window.PERGUNTAS = {
   q1: {
     n: 1,
     titulo: 'O próximo passo',
-    texto: 'Homem de 79 anos. Angioplastia da descendente anterior em maio. Continua com <b>angina aos esforços e cansaço</b> após a angioplastia. Cintilografia <b>sem isquemia</b>; função do VE preservada.',
+    texto: 'Homem de 79 anos. Angioplastia da descendente anterior em maio. Continua com <b>angina sem desencadeante claro</b> e cansaço após a angioplastia. Cintilografia <b>sem isquemia</b>; função do VE preservada.',
     pergunta: 'Qual o próximo passo mais útil?',
     opcoes: ['Aumentar o betabloqueador e reavaliar', 'Cateterismo com teste funcional', 'Angiotomografia das coronárias', 'Tranquilizar: dor não cardíaca'],
     certa: 1
