@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Biossegurança · Vista o profissional · FPP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#034578">
+<style>
+@font-face{font-family:M;font-weight:500;src:url(../assets/fonts/montserrat-500.woff2) format("woff2")}
+@font-face{font-family:M;font-weight:700;src:url(../assets/fonts/montserrat-700.woff2) format("woff2")}
+@font-face{font-family:M;font-weight:800;src:url(../assets/fonts/montserrat-800.woff2) format("woff2")}
+:root{--azul:#005CA0;--esc:#034578;--am:#FFDD09;--cl:#e6f0f8;--linha:#d9e1ea;--cinza:#6b7280}
+html,body{margin:0;height:100%;background:#0b1620;overflow:hidden;font-family:M,Arial,sans-serif}
+#palco{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#0b1620}
+.cena{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) brightness(.55)}
+#quadro{position:absolute;z-index:3}
+#quadro img{position:absolute;pointer-events:none}
+#quadro img[data-id]{opacity:0;transition:opacity .4s}
+#quadro img[data-id].on{opacity:1}
+#quadro .brilho{position:absolute;pointer-events:none;opacity:0;background:radial-gradient(circle at 15% 50%,rgba(255,255,255,.95),transparent 18%),radial-gradient(circle at 85% 50%,rgba(255,255,255,.95),transparent 18%)}
+#quadro .brilho.pisca{animation:br 1.2s ease-out}
+#sombraq{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(3,20,36,.5),rgba(0,0,0,0) 34%)}
+.sombra{position:absolute;height:30px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 70%);z-index:2}
+#fig{z-index:3}
+.figura{position:absolute}
+.figura .cam{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.figura .cam[data-id]{opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .35s}
+.figura .cam[data-id].on{opacity:1;transform:none}
+.brilho{position:absolute;left:-10%;right:-10%;top:44%;height:16%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 22% 50%,rgba(255,255,255,.95),transparent 20%),radial-gradient(circle at 78% 50%,rgba(255,255,255,.95),transparent 20%)}
+.brilho.pisca{animation:br 1.2s ease-out}@keyframes br{25%{opacity:1}100%{opacity:0}}
+
+/* ficha */
+.ficha{position:absolute;left:24px;top:24px;width:500px;bottom:174px;background:rgba(255,255,255,.97);z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.ficha .top{padding:20px 24px 12px;border-top:8px solid var(--azul)}
+.k{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--azul);font-weight:800}
+.ficha h1{margin:6px 0 8px;font:800 25px/1.12 M;color:var(--esc);text-transform:uppercase}
+.ficha p{margin:0 0 8px;font:500 15.5px/1.45 M;color:#1a1a1a}
+.tarefa{font-weight:700!important;color:var(--esc)!important}.tarefa span{background:var(--am);padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rolo{overflow:auto;padding:0 24px 14px;flex:1}
+details{border-top:1px solid var(--linha)}
+details summary{list-style:none;cursor:pointer;padding:11px 0;font:800 13.5px M;letter-spacing:.1em;text-transform:uppercase;color:var(--esc);display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:22px;line-height:1;color:var(--azul)}
+details[open] summary::after{content:"–"}
+details .cx{font:500 14.5px/1.5 M;color:#222;padding:0 0 12px}
+table.ex{width:100%;border-collapse:collapse;font:500 13.5px/1.35 M}
+table.ex th{font:800 11px M;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);text-align:left;padding:4px 6px 4px 0;border-bottom:2px solid var(--esc)}
+table.ex td{padding:6px 6px 6px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+table.ex td:nth-child(2){font-weight:700;color:var(--esc)}
+table.ex td:nth-child(3){color:var(--cinza)}
+.rec{display:flex;gap:10px;align-items:center;width:100%;border:0;background:var(--cl);padding:9px 10px;margin:0 0 6px;cursor:pointer;font:700 14px M;color:var(--esc);text-align:left}
+.rec b{flex:none;width:34px;height:34px;background:var(--esc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.rec small{display:block;font:500 12px M;color:var(--cinza)}
+.leg{font:500 11.5px/1.45 M;color:var(--cinza);border-top:1px solid var(--linha);padding-top:8px;margin-top:4px}
+.termo{border-bottom:2px dotted var(--azul);cursor:help}
+#dica{position:absolute;z-index:40;max-width:340px;background:var(--esc);color:#fff;font:500 14px/1.4 M;padding:10px 12px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#dica b{color:var(--am)}
+#dica.v{opacity:1}
+
+/* casos / qr */
+.casos{position:absolute;right:24px;top:24px;display:flex;gap:6px;z-index:8}
+.casos button{height:44px;padding:0 14px;border:0;background:rgba(3,69,120,.88);color:#fff;font:800 15px M;cursor:pointer}
+.casos button.at{background:var(--am);color:var(--esc)}
+.qrbox{position:absolute;right:24px;top:80px;width:200px;background:#fff;padding:12px;z-index:8;display:none;text-align:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ao-vivo .qrbox{display:block}.conferido .qrbox{display:none}
+.qrbox svg{width:176px;height:176px;display:block}
+.qrbox .n{font:800 14px M;color:var(--esc);margin-top:6px}
+.qrbox small{display:block;font:500 11px M;color:var(--cinza)}
+#qrgrande{position:absolute;inset:0;background:rgba(3,40,70,.96);z-index:30;display:none;align-items:center;justify-content:center;gap:60px;color:#fff}
+#qrgrande.v{display:flex}
+#qrgrande svg{width:560px;height:560px;background:#fff}
+#qrgrande .tx{font:800 52px/1.1 M;max-width:560px}#qrgrande .tx b{color:var(--am)}
+#qrgrande small{display:block;font:500 18px M;margin-top:18px;color:#cfe0ef;word-break:break-all}
+
+/* bandeja */
+.bandeja{position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(3,40,70,.94);z-index:7;display:flex;align-items:stretch;padding:0 20px;gap:4px}
+.bandeja .rot{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--am);font:800 12px M;letter-spacing:.2em;text-transform:uppercase;align-self:center;margin-right:6px}
+.it{position:relative;width:148px;border:0;background:transparent;cursor:pointer;color:#fff;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 13px M}
+.it img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transition:transform .2s}
+.it:hover img{transform:translateY(-4px) scale(1.05)}
+.it.on{background:rgba(255,255,255,.12);box-shadow:inset 0 -5px 0 var(--am)}
+.it .sel{position:absolute;top:8px;right:12px;width:22px;height:22px;border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:14px}
+.it.on .sel{background:var(--am);border-color:var(--am);color:var(--esc)}
+.it .vd{position:absolute;left:6px;top:6px;font:800 10px M;padding:3px 6px;display:none;text-transform:uppercase;letter-spacing:.06em}
+.conferido .it .vd{display:block}
+.vd.certo{background:var(--am);color:var(--esc)}.vd.faltou{background:#fff;color:var(--esc);outline:2px dashed var(--am)}
+.vd.sobrou{background:#c9d4de;color:#334;text-decoration:line-through}.vd.dep{background:#9fc0dc;color:var(--esc)}.vd.ok{display:none!important}
+.it .pct{position:absolute;left:8px;right:8px;bottom:-1px;height:0;display:none}
+.mostra-votos .it .pct{display:block}
+.it .pct i{position:absolute;left:0;bottom:0;height:5px;background:#9fc0dc;transition:width .6s}
+.it .pct span{position:absolute;right:0;bottom:8px;font:800 15px M;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.it.ev-sim .pct i{background:var(--am)}
+.acoes{margin-left:auto;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:190px}
+.btn{border:0;font:800 15px M;padding:12px 20px;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.btn.am{background:var(--am);color:var(--esc)}.btn.lin{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn.tu{display:none;background:#9fc0dc;color:var(--esc)}.ao-vivo .btn.tu{display:block}
+
+/* resposta */
+.resp{position:absolute;right:0;top:0;bottom:150px;width:600px;background:#fff;z-index:6;padding:84px 34px 22px;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:auto}
+.conferido .resp{transform:none}
+.resp h2{margin:0 0 4px;font:800 32px/1.1 M;color:var(--esc);text-transform:uppercase}
+.resp h2 span{background:var(--am);padding:0 .15em}
+.resp .mec{font:500 15.5px/1.45 M;color:#333;margin:8px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--linha)}
+.resp ul{list-style:none;margin:0;padding:0}
+.resp li{display:grid;grid-template-columns:24px 1fr 52px;gap:8px;padding:6px 0;border-bottom:1px solid #eef2f6;font:500 14px/1.4 M;color:#333}
+.resp li b{color:var(--esc)}.resp li .p{font:800 14px M;color:var(--esc);text-align:right;display:none}
+.mostra-votos .resp li .p{display:block}
+.resp .virada{margin-top:12px;font:700 14.5px/1.4 M;color:var(--esc);background:var(--cl);padding:11px 13px}
+.resp .placa{margin-top:8px;font:500 13.5px/1.4 M;color:#555}
+.resp .turma{font:700 14px M;color:var(--esc);margin:0 0 6px;display:none}.mostra-votos .resp .turma{display:block}
+.extras{margin-top:16px;border-top:4px solid var(--esc)}
+.extras .h{font:800 12.5px M;letter-spacing:.16em;text-transform:uppercase;color:var(--azul);margin:12px 0 2px}
+.extras details summary{padding:9px 0}
+.extras .cx{font-size:14px!important}
+.notif{display:flex;gap:8px;margin:2px 0 8px}
+.notif button{flex:1;border:2px solid var(--esc);background:#fff;color:var(--esc);font:800 15px M;padding:9px;cursor:pointer}
+.notif button.certa{background:var(--am);border-color:var(--am)}.notif button.errada{opacity:.4;text-decoration:line-through}
+.notif-txt{display:none}.notif-txt.v{display:block}
+.gest{background:#fff7c2;padding:10px 12px;margin-top:8px;font:500 14px/1.45 M;color:#222}
+svg.ar{width:100%;height:auto;display:block;margin:6px 0 4px}
+svg.ar .fl{stroke-dasharray:8 10;animation:fl 1.1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-36}}
+.toast{position:absolute;left:560px;top:30px;background:var(--esc);color:#fff;font:700 15px M;padding:10px 16px;z-index:9;opacity:0;transition:opacity .3s}
+.toast.v{opacity:1}
+
+/* vídeo */
+#video{position:absolute;inset:0;background:rgba(2,15,27,.92);z-index:35;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#video.v{display:flex}
+#video iframe{width:1120px;height:630px;border:0;background:#000}
+#video .cab{width:1120px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;font:700 20px M}
+#video .cab small{display:block;font:500 14px M;color:#b8cde0;margin-top:4px}
+#video .cab a{color:var(--am);font:700 14px M}
+#video .fecha{border:0;background:var(--am);color:var(--esc);font:800 15px M;padding:10px 18px;cursor:pointer}
+.ajuda{position:absolute;left:540px;bottom:160px;z-index:6;font:500 12px M;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+@media (pointer:coarse){.ajuda{display:none}}
+</style></head>
+<body>
+<div id="palco">
+  <div class="cena" id="cena"></div>
+  <div id="quadro"></div>
+  <div id="sombraq"></div>
+  <section class="ficha" id="ficha"></section>
+  <div class="casos" id="casos"></div>
+  <div class="qrbox" id="qrbox"></div>
+  <section class="resp" id="resp"></section>
+  <div class="toast" id="toast"></div>
+  <div class="ajuda">1–5 casos · Q QR grande · V votos da turma · F tela cheia</div>
+  <div class="bandeja" id="bandeja"><div class="rot">Carrinho de EPI</div></div>
+  <div id="qrgrande"></div>
+  <div id="video"><div class="cab"><div><span id="vt"></span><small id="vf"></small></div><div><a id="vl" target="_blank" rel="noopener">abrir no YouTube ↗</a> &nbsp; <button class="fecha" id="vx">Fechar ✕</button></div></div><iframe id="vi" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+  <div id="dica"></div>
+</div>
+<script src="../assets/firebase.js?v=202612281458"></script>
+<script src="../assets/qrcode.js?v=202612281458"></script>
+<script src="../assets/votos.js?v=202612281458"></script>
+<script src="casos.js?v=202612281458"></script>
+<script src="img/cenas.js?v=202612281458"></script>
+<script>
+const $ = s => document.querySelector(s);
+const palco = $("#palco");
+function escala() { const s = Math.min(innerWidth / 1600, innerHeight / 900); palco.style.transform = `translate(${(innerWidth - 1600 * s) / 2}px,${(innerHeight - 900 * s) / 2}px) scale(${s})`; palco._s = s; }
+addEventListener("resize", escala); escala();
+
+const PRM = new URLSearchParams(location.search);
+const AO_VIVO = PRM.has("ao-vivo");
+const SALA = Votos.limpa(PRM.get("sala") || ("bio-" + hojeLocal()));
+const URL_VOTO = c => `${SITE}biosseguranca/votar.html?s=${SALA}&c=${c}`;
+let caso, votos = {};
+
+// ---------- figura ----------
+const quadro = $("#quadro"), fig = quadro;
+// Cena inteira (profissional já no quarto) escalada para o pé ficar acima do carrinho e o profissional no centro.
+function montarCena(c) {
+  const M = CENAS["b" + c.n], [px0, py0, px1, py1] = M.pessoa;
+  const H = 712 / (py1 - py0), W = H * M.w / M.h;
+  const top = 30 - py0 * H, left = 790 - ((px0 + px1) / 2) * W;
+  Object.assign(quadro.style, { left: left + "px", top: top + "px", width: W + "px", height: H + "px" });
+  quadro.innerHTML = `<img src="img/b${c.n}.webp" alt="" style="left:0;top:0;width:100%;height:100%">` +
+    CAMADAS.filter(id => M.camadas[id]).map(id => { const [x, y, w, h] = M.camadas[id];
+      return `<img data-id="${id}" src="img/b${c.n}_${id}.webp" alt="" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">`; }).join("") +
+    `<div class="brilho" style="left:${(px0 - .02) * 100}%;width:${(px1 - px0 + .04) * 100}%;top:${(py0 + .40 * (py1 - py0)) * 100}%;height:${.16 * (py1 - py0) * 100}%"></div>`;
+  $("#cena").style.backgroundImage = `url(img/b${c.n}.webp)`;
+}
+function pintarFigura() {
+  quadro.querySelectorAll("img[data-id]").forEach(im => im.classList.toggle("on", sel.has(im.dataset.id)));
+}
+// ---------- seleção ----------
+const sel = new Set();
+function alternar(id) {
+  const it = ITENS.find(i => i.id === id); let aviso = null;
+  if (sel.has(id)) sel.delete(id);
+  else {
+    if (it.slot) for (const o of ITENS) if (o.slot === it.slot && sel.has(o.id)) { sel.delete(o.id); aviso = `${it.curto} substituiu ${o.curto.toLowerCase()}`; }
+    sel.add(id);
+    if (id === "gel") { const b = fig.querySelector(".brilho"); b.classList.remove("pisca"); void b.offsetWidth; b.classList.add("pisca"); }
+  }
+  pintarFigura(); pintarBandeja(); if (aviso) toast(aviso);
+}
+// ---------- bandeja ----------
+const band = $("#bandeja");
+for (const it of ITENS) {
+  const b = document.createElement("button"); b.className = "it"; b.dataset.id = it.id;
+  b.innerHTML = `<span class="vd"></span><span class="sel"></span><img src="img/item_${it.id}.webp" alt=""><span>${it.curto}</span><span class="pct"><i></i><span></span></span>`;
+  b.onclick = () => { if (palco.classList.contains("conferido")) return; alternar(it.id); };
+  band.appendChild(b);
+}
+band.insertAdjacentHTML("beforeend", `<div class="acoes"><button class="btn tu" id="turma">Vestir como a turma</button><button class="btn am" id="conf">Conferir</button><button class="btn lin" id="limpar">Recomeçar</button></div>`);
+function pintarBandeja() {
+  band.querySelectorAll(".it").forEach(b => { const on = sel.has(b.dataset.id); b.classList.toggle("on", on); b.querySelector(".sel").textContent = on ? "✓" : ""; });
+}
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("v"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("v"), 1800); }
+
+// ---------- votos da turma ----------
+function pctTurma(c) {
+  const out = {}; let n = 0;
+  for (const it of ITENS) { const v = votos[c.id + it.id]; const a = v ? v.A : 0, t = v ? v.total : 0; n = Math.max(n, t); out[it.id] = { a, t }; }
+  for (const k in out) out[k].p = n ? Math.round(100 * out[k].a / n) : 0;
+  out._n = n; return out;
+}
+function pintarVotos() {
+  if (!caso) return;
+  const p = pctTurma(caso);
+  $("#qrbox .n") && ($("#qrbox .n").textContent = p._n + (p._n === 1 ? " resposta" : " respostas"));
+  const g = $("#qrgrande .cont"); if (g) g.textContent = p._n + (p._n === 1 ? " resposta" : " respostas");
+  band.querySelectorAll(".it").forEach(b => { const x = p[b.dataset.id]; b.querySelector(".pct i").style.width = x.p + "%"; b.querySelector(".pct span").textContent = x.p + "%"; });
+  document.querySelectorAll(".resp li[data-id]").forEach(li => li.querySelector(".p").textContent = p[li.dataset.id].p + "%");
+  const tu = $(".resp .turma"); if (tu) tu.textContent = `${p._n} ${p._n === 1 ? "aluno respondeu" : "alunos responderam"} · % de quem marcou cada item`;
+}
+$("#turma").onclick = () => {
+  const p = pctTurma(caso); if (!p._n) { toast("Ainda não há respostas da turma"); return; }
+  sel.clear(); ITENS.filter(it => p[it.id].p >= 50).forEach(it => sel.add(it.id));
+  // slot exclusivo: fica o mais votado
+  for (const s of ["face"]) { const os = ITENS.filter(i => i.slot === s && sel.has(i.id)).sort((a, b) => p[b.id].p - p[a.id].p); os.slice(1).forEach(o => sel.delete(o.id)); }
+  pintarFigura(); pintarBandeja(); toast("Vestido com os itens marcados por ≥ 50% da turma");
+};
+
+// ---------- conferir ----------
+const ROT = { certo: "✓ certo", faltou: "faltou", sobrou: "não precisa", dep: "depende", ok: "" };
+$("#conf").onclick = () => {
+  const r = avaliar(caso, sel);
+  band.querySelectorAll(".it").forEach(b => { const x = r.porItem[b.dataset.id]; const s = b.querySelector(".vd"); s.className = "vd " + x.veredito; s.textContent = ROT[x.veredito]; b.classList.toggle("ev-sim", x.st === "sim"); });
+  const lis = ITENS.map(it => { const x = r.porItem[it.id]; const ic = x.st === "sim" ? "✓" : x.st === "dep" ? "~" : "✕"; return `<li data-id="${it.id}"><b>${ic}</b><span><b>${it.nome}.</b> ${x.txt}</span><span class="p"></span></li>`; }).join("");
+  $("#resp").innerHTML = `<div class="k">Caso ${caso.n} · resposta</div><h2><span>${caso.rotulo}</span></h2>
+    <div class="mec">${marcarTermos("<b>Mecanismo:</b> " + caso.mecanismo)}</div><p class="turma"></p><ul>${lis}</ul>
+    <div class="virada">${marcarTermos(caso.virada)}</div>${caso.extras.gestante ? `<div class="gest">${marcarTermos(caso.extras.gestante)}</div>` : ""}<div class="placa">${marcarTermos("<b>Placa:</b> " + caso.placa)}</div>${extrasHTML(caso)}`;
+  ligarExtras();
+  palco.classList.add("conferido");
+  if (AO_VIVO) palco.classList.add("mostra-votos");
+  pintarVotos();
+};
+$("#limpar").onclick = () => abrirCaso(caso);
+
+// ---------- além do EPI ----------
+const AR_SVG = `<svg class="ar" viewBox="0 -4 560 154" font-family="M" font-size="12" font-weight="700">
+  <rect x="0" y="20" width="140" height="110" fill="#f2f5f8"/><text x="70" y="145" text-anchor="middle" fill="#6b7280">CORREDOR</text>
+  <rect x="150" y="20" width="110" height="110" fill="#e6f0f8"/><text x="205" y="145" text-anchor="middle" fill="#005CA0">ANTESSALA</text>
+  <rect x="270" y="20" width="200" height="110" fill="#d5e5f3"/><text x="370" y="145" text-anchor="middle" fill="#034578">QUARTO · pressão −</text>
+  <rect x="140" y="20" width="10" height="110" fill="#034578"/><rect x="260" y="20" width="10" height="110" fill="#034578"/>
+  <rect x="140" y="62" width="10" height="26" fill="#FFDD09"/><rect x="260" y="62" width="10" height="26" fill="#FFDD09"/>
+  <path class="fl" d="M40 75 H330" stroke="#005CA0" stroke-width="4" fill="none"/>
+  <path class="fl" d="M330 75 Q430 75 430 15 V2" stroke="#034578" stroke-width="4" fill="none"/>
+  <rect x="396" y="0" width="64" height="18" fill="#034578"/><text x="428" y="13" text-anchor="middle" fill="#fff" font-size="10">EXAUSTÃO</text>
+  <text x="462" y="14" fill="#034578" font-size="11">→ exterior</text><text x="462" y="28" fill="#034578" font-size="11">ou filtro HEPA</text>
+  <text x="70" y="65" text-anchor="middle" fill="#005CA0" font-size="11">o ar entra →</text>
+</svg>`;
+function extrasHTML(c) {
+  const e = c.extras;
+  return `<div class="extras"><div class="h">Além do EPI</div>
+    <details><summary>Quarto</summary><div class="cx">${e.ar ? AR_SVG : ""}${marcarTermos(e.quarto)}</div></details>
+    <details><summary>Notificação compulsória</summary><div class="cx"><div class="notif"><button data-r="1">Notifica</button><button data-r="0">Não notifica</button></div><div class="notif-txt">${marcarTermos(e.notifica[1])}</div></div></details>
+    <details><summary>Contatos e profilaxia</summary><div class="cx">${marcarTermos(e.contatos)}</div></details>
+    <details><summary>Vacinação</summary><div class="cx">${marcarTermos(e.vacina)}</div></details></div>`;
+}
+function ligarExtras() {
+  const certo = caso.extras.notifica[0] ? "1" : "0";
+  document.querySelectorAll(".notif button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".notif button").forEach(x => x.classList.add(x.dataset.r === certo ? "certa" : "errada"));
+    document.querySelector(".notif-txt").classList.add("v");
+  });
+}
+
+// ---------- caso ----------
+function legenda(html) {
+  const txt = html.replace(/<[^>]+>/g, " ");
+  const sig = Object.keys(TERMOS).filter(k => /^[A-ZÀ-Ú][A-Z0-9₂\-]+$/.test(k) && new RegExp("(^|[^A-Za-z0-9])" + k.replace(/[-]/g, "\\-") + "(?=$|[^A-Za-z0-9])").test(txt));
+  return sig.length ? `<div class="leg">${sig.map(k => `<b>${k}</b> — ${TERMOS[k]}`).join(" · ")}</div>` : "";
+}
+function abrirCaso(c) {
+  caso = c; sel.clear(); palco.classList.remove("conferido", "mostra-votos");
+  band.querySelectorAll(".it").forEach(b => b.classList.remove("ev-sim"));
+  montarCena(c); pintarBandeja();
+  let blocos = c.blocos.map((b, i) => {
+    const corpo = b.tab ? `<table class="ex"><tr><th>Exame</th><th>Resultado</th><th>Referência</th></tr>${b.tab.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join("")}</table>` : b.h;
+    return `<details${i === 0 ? "" : ""}><summary>${b.t}</summary><div class="cx">${marcarTermos(corpo)}</div></details>`;
+  }).join("");
+  blocos += `<details><summary>Recursos</summary><div class="cx">${c.recursos.map((v, i) => `<button class="rec" data-v="${i}"><b>▶</b><span>${v.t}<small>${v.fonte}</small></span></button>`).join("")}</div></details>`;
+  const todo = c.resumo + c.tarefa + c.blocos.map(b => b.h || b.tab.flat().join(" ")).join(" ");
+  $("#ficha").innerHTML = `<div class="top"><div class="k">Caso ${c.n} de ${CASOS.length}</div><h1>${c.titulo}</h1>
+      <p>${marcarTermos(c.resumo)}</p><p class="tarefa"><span>${c.tarefa}</span></p>
+      <p style="font-size:13.5px;color:#555;margin:0">Escolha no carrinho o que vestir para entrar no quarto. Toque nos termos sublinhados para ver o significado.</p></div>
+    <div class="rolo">${blocos}${legenda(todo)}</div>`;
+  $("#ficha").querySelectorAll(".rec").forEach(b => b.onclick = () => abrirVideo(c.recursos[+b.dataset.v]));
+  document.querySelectorAll("#casos button").forEach(b => b.classList.toggle("at", +b.dataset.n === c.n));
+  if (AO_VIVO) { $("#qrbox").innerHTML = Votos.qrSvg(URL_VOTO(c.id)) + `<div class="n">0 respostas</div><small>Aponte a câmera e escolha os EPI</small>`; pintarVotos(); }
+  if ($("#qrgrande").classList.contains("v")) qrGrande(true);
+  history.replaceState(null, "", "#" + c.id);
+}
+const cs = $("#casos");
+CASOS.forEach(c => { const b = document.createElement("button"); b.dataset.n = c.n; b.textContent = "Caso " + c.n; b.onclick = () => abrirCaso(c); cs.appendChild(b); });
+
+// ---------- vídeo ----------
+function abrirVideo(v) {
+  $("#vt").textContent = v.t; $("#vf").textContent = v.fonte;
+  $("#vl").href = "https://www.youtube.com/watch?v=" + v.yt;
+  $("#vi").src = `https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&cc_load_policy=1&hl=pt-BR&cc_lang_pref=pt`;
+  $("#video").classList.add("v");
+}
+function fecharVideo() { $("#vi").src = "about:blank"; $("#video").classList.remove("v"); }
+$("#vx").onclick = fecharVideo;
+
+// ---------- QR grande ----------
+function qrGrande(on) {
+  const g = $("#qrgrande");
+  if (!on) { g.classList.remove("v"); return; }
+  const u = URL_VOTO(caso.id);
+  g.innerHTML = Votos.qrSvg(u) + `<div class="tx">Caso ${caso.n}<br>Aponte a câmera e <b>vista o profissional</b> pelo celular<small>${u.replace("https://", "")}</small><span class="cont" style="display:block;margin-top:30px;font-size:34px;color:#FFDD09"></span></div>`;
+  g.classList.add("v"); g.onclick = () => qrGrande(false); pintarVotos();
+}
+$("#qrbox").onclick = () => qrGrande(true);
+
+// ---------- dicas (hover/toque) ----------
+const dica = $("#dica");
+function mostraDica(el) {
+  const r = el.getBoundingClientRect(), pr = palco.getBoundingClientRect(), s = palco._s;
+  dica.innerHTML = `<b>${el.textContent}</b> — ${el.dataset.d}`;
+  let x = (r.left - pr.left) / s, y = (r.bottom - pr.top) / s + 8;
+  dica.style.left = Math.min(x, 1600 - 360) + "px"; dica.style.top = y + "px"; dica.classList.add("v");
+  if (y + dica.offsetHeight > 890) dica.style.top = ((r.top - pr.top) / s - dica.offsetHeight - 8) + "px";
+}
+palco.addEventListener("mouseover", e => { const t = e.target.closest(".termo"); if (t) mostraDica(t); });
+palco.addEventListener("mouseout", e => { if (e.target.closest(".termo")) dica.classList.remove("v"); });
+palco.addEventListener("click", e => { const t = e.target.closest(".termo"); if (t) { e.preventDefault(); mostraDica(t); } else dica.classList.remove("v"); });
+
+// ---------- teclado ----------
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if ($("#video").classList.contains("v")) { if (e.key === "Escape") fecharVideo(); return; }
+  const c = CASOS[+e.key - 1]; if (c) return abrirCaso(c);
+  const i = CASOS.indexOf(caso);
+  if (e.key === "ArrowRight" && i < CASOS.length - 1) abrirCaso(CASOS[i + 1]);
+  if (e.key === "ArrowLeft" && i > 0) abrirCaso(CASOS[i - 1]);
+  if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (AO_VIVO && (e.key === "q" || e.key === "Q")) qrGrande(!$("#qrgrande").classList.contains("v"));
+  if (AO_VIVO && (e.key === "v" || e.key === "V")) { palco.classList.toggle("mostra-votos"); pintarVotos(); }
+  if (e.key === "Escape") qrGrande(false);
+});
+
+if (AO_VIVO) { palco.classList.add("ao-vivo"); Votos.ouvir(SALA, r => { votos = r; pintarVotos(); }); }
+abrirCaso(CASOS.find(c => "#" + c.id === location.hash) || CASOS[0]);
+</script>
+</body></html>

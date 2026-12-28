@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vista o profissional · Biossegurança · FPP</title>
+<link rel="stylesheet" href="../assets/fpp.css?v=202612281458">
+<meta name="theme-color" content="#005CA0">
+<style>
+header.fpp{padding:16px 18px 20px}header.fpp img{height:28px;margin-bottom:14px}
+main{padding-top:6px}
+.res{font-size:16px;margin:14px 0 6px}
+.tarefa{font-weight:700;color:var(--azul-esc)}.tarefa span{background:var(--amar);padding:0 .2em}
+details{border-top:1px solid var(--linha)}
+details summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--azul-esc);display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:20px;line-height:1}details[open] summary::after{content:"–"}
+details .cx{font-size:15px;padding-bottom:12px}
+table.ex{width:100%;border-collapse:collapse;font-size:14px}
+table.ex th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);text-align:left;border-bottom:2px solid var(--azul-esc);padding:4px 4px 4px 0}
+table.ex td{padding:6px 4px 6px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+table.ex td:nth-child(2){font-weight:700;color:var(--azul-esc)}table.ex td:nth-child(3){color:var(--cinza)}
+.termo{border-bottom:2px dotted var(--azul);cursor:help}
+.termo.ab::after{content:" (" attr(data-d) ")";color:var(--cinza);font-size:.92em;font-weight:500}
+h2.q{margin-top:22px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ep{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--linha);background:#fff;padding:10px 6px 10px;font:inherit;font-weight:700;font-size:14.5px;color:var(--tinta);cursor:pointer}
+.ep img{width:72px;height:72px;object-fit:contain}
+.ep .ck{position:absolute;top:6px;right:6px;width:24px;height:24px;border:2px solid var(--azul);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.ep.on{border-color:var(--azul);background:var(--azul-cl)}.ep.on .ck{background:var(--azul)}
+#enviar{width:100%;margin-top:14px}
+#status{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--linha);padding:14px 4px;font-size:15px;min-height:52px;margin-top:14px}
+#status.ok{background:var(--azul-cl);color:var(--azul-esc);font-weight:700}#status.erro{background:#fff7c2}
+</style>
+</head><body>
+<header class="fpp"><div class="wrap">
+  <img src="../assets/img/fpp-logo-branco.png" alt="Faculdades Pequeno Príncipe">
+  <p class="k" id="kick">Biossegurança · vista o profissional</p>
+  <h1 id="tit">Carregando…</h1>
+</div></header>
+<main>
+  <p class="res" id="res"></p>
+  <p class="tarefa" id="tarefa"></p>
+  <div id="blocos"></div>
+  <h2 class="q">O que vestir para entrar no quarto?</h2>
+  <p class="src" style="margin-top:-4px">Marque tudo o que é necessário e toque em Enviar. Você pode mudar e reenviar até o professor mostrar a resposta.</p>
+  <div class="grade" id="grade"></div>
+  <button class="btn" id="enviar">Enviar minha escolha</button>
+  <p class="src" style="margin-top:12px">Resposta anônima. Os termos sublinhados trazem o significado entre parênteses ao tocar.</p>
+  <div id="status"></div>
+</main>
+<script src="../assets/firebase.js?v=202612281458"></script>
+<script src="../assets/votos.js?v=202612281458"></script>
+<script src="casos.js?v=202612281458"></script>
+<script>
+const P = new URLSearchParams(location.search), sala = Votos.limpa(P.get('s') || 'teste'), cid = Votos.limpa(P.get('c') || 'c1');
+const C = CASOS.find(c => c.id === cid), st = document.getElementById('status'), $ = s => document.querySelector(s);
+if (!C) $('#tit').textContent = 'Caso não encontrado';
+else {
+  $('#kick').textContent = `Caso ${C.n} · vista o profissional`;
+  $('#tit').textContent = C.titulo;
+  $('#res').innerHTML = marcarTermos(C.resumo);
+  $('#tarefa').innerHTML = `<span>${C.tarefa}</span>`;
+  $('#blocos').innerHTML = C.blocos.map(b => `<details><summary>${b.t}</summary><div class="cx">${marcarTermos(b.tab ? `<table class="ex"><tr><th>Exame</th><th>Resultado</th><th>Referência</th></tr>${b.tab.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join('')}</table>` : b.h)}</div></details>`).join('');
+  document.addEventListener('click', e => { const t = e.target.closest('.termo'); if (t) t.classList.toggle('ab'); });
+  const chave = 'epi-' + sala + '-' + cid, sel = new Set(JSON.parse(localStorage.getItem(chave) || '[]'));
+  const grade = $('#grade');
+  ITENS.forEach(it => {
+    const b = document.createElement('button'); b.className = 'ep'; b.dataset.id = it.id;
+    b.innerHTML = `<span class="ck"></span><img src="img/item_${it.id}.webp" alt=""><span>${it.curto}</span>`;
+    b.onclick = () => {
+      if (sel.has(it.id)) sel.delete(it.id);
+      else { if (it.slot) ITENS.forEach(o => { if (o.slot === it.slot && o.id !== it.id) sel.delete(o.id); }); sel.add(it.id); }
+      pinta();
+    };
+    grade.appendChild(b);
+  });
+  function pinta() { grade.querySelectorAll('.ep').forEach(b => { const on = sel.has(b.dataset.id); b.classList.toggle('on', on); b.querySelector('.ck').textContent = on ? '✓' : ''; }); }
+  pinta();
+  $('#enviar').onclick = async () => {
+    $('#enviar').disabled = true; st.className = ''; st.textContent = 'Enviando…';
+    try {
+      await Promise.all(ITENS.map(it => Votos.votar(sala, cid + it.id, sel.has(it.id) ? 'A' : 'B')));
+      localStorage.setItem(chave, JSON.stringify([...sel]));
+      ITENS.forEach(it => Votos.registrar('aula-' + sala, `bio-${cid}-${it.id}-v1`, sel.has(it.id) ? 'A' : 'B'));
+      Votos.contexto('aula-' + sala, { modo: 'aula' });
+      st.className = 'ok'; st.textContent = `Enviado (${sel.size} ${sel.size === 1 ? 'item' : 'itens'}). Olhe para o telão!`;
+    } catch (e) { st.className = 'erro'; st.textContent = 'Não consegui enviar (sem internet?). Tente de novo.'; }
+    $('#enviar').disabled = false;
+  };
+  if (localStorage.getItem(chave)) { st.className = 'ok'; st.textContent = 'Você já enviou. Pode mudar e reenviar.'; }
+  Votos.token().catch(() => { st.className = 'erro'; st.textContent = 'Sem conexão com o servidor.'; });
+}
+</script>
+</body></html>

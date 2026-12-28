@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz · Biossegurança · FPP</title>
+<link rel="stylesheet" href="../assets/fpp.css?v=202612281458">
+<meta name="theme-color" content="#005CA0">
+<style>
+#prog{height:6px;background:var(--azul-cl);margin:18px 0 6px}#prog i{display:block;height:100%;background:var(--azul);width:0;transition:width .4s}
+#cont{font-size:13px;color:var(--cinza);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#q{font-size:18px;margin:12px 0 8px;line-height:1.55}
+#q b{color:var(--azul)}
+#fb{display:none}#fb.show{display:block}
+.nav{display:flex;gap:10px;margin-top:16px}
+#fim{display:none;text-align:left}
+#fim .placar{font-size:64px;font-weight:800;color:var(--azul);line-height:1}
+.termo{border-bottom:2px dotted var(--azul);cursor:help}.termo.ab::after{content:" (" attr(data-d) ")";color:var(--cinza);font-size:.92em}
+</style>
+</head><body>
+<header class="fpp"><div class="wrap">
+  <a href="./"><img src="../assets/img/fpp-logo-branco.png" alt="Faculdades Pequeno Príncipe"></a>
+  <p class="k">Biossegurança · revisão</p>
+  <h1>Quiz com <span class="hl">casos novos</span></h1>
+  <p>10 casos de enfermaria e pronto-socorro. Responda, veja a explicação de cada alternativa e siga.</p>
+</div></header>
+<main>
+  <div id="inicio">
+    <h2>Antes de começar</h2>
+    <p>Seu período (opcional):</p>
+    <select id="periodo" style="font:inherit;font-size:18px;padding:10px;border:2px solid var(--azul);background:#fff;min-width:220px">
+      <option value="">prefiro não informar</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option value="outro">outro curso / formado</option>
+    </select>
+    <p class="src" style="margin-top:14px">Suas respostas são anônimas. A primeira resposta de cada questão é usada, sem identificação, para avaliar a qualidade das questões.</p>
+    <div class="nav"><button class="btn" id="comecar">Começar o quiz</button></div>
+  </div>
+  <div id="jogo" style="display:none">
+    <div id="prog"><i></i></div><div id="cont"></div>
+    <div id="q"></div>
+    <p id="perg" style="font-weight:800;color:var(--azul);margin:14px 0 4px"></p>
+    <div id="ops"></div>
+    <div id="fb" class="box"></div>
+    <p id="leg" class="src" style="margin-top:14px"></p>
+    <div class="nav"><button class="btn" id="prox" style="display:none">Próxima →</button></div>
+  </div>
+  <div id="fim">
+    <h2>Resultado</h2>
+    <p class="placar" id="placar"></p>
+    <p id="msg"></p>
+    <div class="nav"><button class="btn" onclick="location.reload()">Refazer</button><a class="btn lin" href="./">Página da aula</a></div>
+  </div>
+  <p class="src" style="margin-top:30px">Casos fictícios. Referências principais: Anvisa (cartaz de precauções), Ministério da Saúde e CDC 2007 — lista completa na página da aula.</p>
+</main>
+<footer class="fpp"><span><a href="./">← página da aula</a></span><img src="../assets/img/fpp-logo-azul.png" alt="FPP"></footer>
+<script src="../assets/firebase.js?v=202612281458"></script>
+<script src="../assets/qrcode.js?v=202612281458"></script>
+<script src="../assets/votos.js?v=202612281458"></script>
+<script src="../assets/glossario.js?v=202612281458"></script>
+<script src="casos.js?v=202612281458"></script>
+<script src="quiz-dados.js?v=202612281458"></script>
+<script>
+const Q=QUIZ;
+const FORM='biosseguranca-quiz'+(new URLSearchParams(location.search).has('teste')?'-teste':'');let i=0,pts=0;const $=s=>document.querySelector(s);
+function mostra(){const it=Q[i];$('#cont').textContent=`Questão ${i+1} de ${Q.length}`;$('#prog i').style.width=(i/Q.length*100)+'%';
+  $('#q').innerHTML=marcarTermos(it.q);$('#perg').innerHTML=marcarTermos(it.p||'');$('#leg').innerHTML='';$('#fb').classList.remove('show');$('#prox').style.display='none';$('#ops').innerHTML='';
+  it.o.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="lt">${'ABCD'[k]}</span><span>${marcarTermos(o)}</span>`;
+    b.onclick=()=>{if($('#ops').dataset.ok)return;$('#ops').dataset.ok=1;if(k===it.c)pts++;Votos.registrar(FORM,it.id,'ABCDE'[k]);
+      [...$('#ops').children].forEach((x,j)=>{if(j===it.c)x.classList.add('ok');else if(j===k)x.classList.add('err')});
+      $('#fb').innerHTML=(k===it.c?'<b>Correto.</b> ':'<b>Não.</b> ')+marcarTermos(it.e)+'<ol type="A" style="margin:10px 0 0;padding-left:22px">'+it.o.map((o,j)=>`<li style="margin:4px 0${j===it.c?';font-weight:700':''}">${marcarTermos(it.x[j])}</li>`).join('')+'</ol>';$('#fb').classList.add('show');
+      $('#prox').textContent=i<Q.length-1?'Próxima →':'Ver resultado';$('#prox').style.display='inline-flex'};
+    $('#ops').appendChild(b)});delete $('#ops').dataset.ok;}
+$('#prox').onclick=async()=>{i++;if(i<Q.length){mostra();scrollTo(0,0)}else{$('#prox').disabled=true;await Votos.pendentes();$('#jogo').style.display='none';$('#fim').style.display='block';
+  $('#placar').textContent=pts+'/'+Q.length;$('#msg').textContent=pts>=9?'Muito bem — pronto para o plantão.':pts>=6?'Bom caminho. Revise o quadro das quatro precauções.':'Vale refazer os casos da aula e rever o quadro das precauções.';}};
+$('#comecar').onclick=()=>{Votos.contexto(FORM,{modo:'quiz',periodo:$('#periodo').value});$('#inicio').style.display='none';$('#jogo').style.display='block';mostra();scrollTo(0,0)};
+document.addEventListener('click',e=>{const t=e.target.closest('.termo');if(t){t.classList.toggle('ab');e.stopPropagation();e.preventDefault();}},true);
+</script>
+</body></html>

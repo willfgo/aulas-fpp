@@ -2,6 +2,18 @@
   "_comentario": "Catálogo das aulas do Prof. Wilton (FPP). Para incluir uma aula nova, acrescente um item e rode `python3 painel/montar_painel.py` na pasta do site. Campos: id, titulo, turma, uc, formato (interativa|pptx), proxima (AAAA-MM-DD ou vazio), web (pasta no site, vazio se não publicada), ao_vivo (true se tem votação), local (caminho do arquivo no Mac, relativo a ~/Desktop/Claude/aulas-fpp), nota.",
   "aulas": [
     {
+      "id": "biosseguranca",
+      "titulo": "Biossegurança — vista o profissional",
+      "turma": "2º período",
+      "uc": "HMC 2 · Habilidades",
+      "formato": "interativa",
+      "proxima": "",
+      "web": "biosseguranca/",
+      "ao_vivo": true,
+      "local": "hmc2/temas/biosseguranca/2027-1-html/biosseguranca-2027-1.html",
+      "nota": "5 casos · votação por QR em todos · 1–5 = caso · Q = QR grande · V = mostra votos"
+    },
+    {
       "id": "risco-sca",
       "titulo": "Estratificação de risco da dor torácica na emergência",
       "turma": "8º período",
